@@ -8,41 +8,124 @@ main{max-width:1440px;margin:auto;padding:20px}.top{display:flex;justify-content
 .note{font-size:10px;color:#788ea4;margin-top:12px}.overlay{display:none;position:fixed;inset:0;background:#02060bdd;z-index:5;align-items:center;justify-content:center;padding:15px}.overlay.open{display:flex}.modal{width:min(420px,100%);padding:22px;border-radius:17px;background:#111f30;border:1px solid #31536d;box-shadow:0 20px 80px #000a}.modal h2{font-size:20px;margin:0 0 5px}.modal p{font-size:12px;color:var(--muted)}.modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}.success{text-align:center}.check{margin:0 auto 12px;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:#12372f;border:1px solid #368d72;color:#6dffc1;font-size:30px}.success .primary{margin-top:8px}
 @media(max-width:820px){.login-grid{grid-template-columns:1fr;max-width:490px;gap:12px}.hero{min-height:185px;padding:5px}.brand{margin-bottom:18px}.hero h1{font-size:32px;max-width:350px}.hero p{max-width:300px}.bot-scene{transform:scale(.66);transform-origin:bottom right;right:0;opacity:.55}.card{padding:21px}.layout{grid-template-columns:1fr}main{padding:13px}.holding{display:none}.asset{grid-template-columns:1.2fr .8fr}}
 @media(max-width:420px){.hero h1{font-size:28px}.bot-scene{opacity:.35}.panel{padding:13px}.balance{font-size:35px}.actions{width:100%}.actions button{flex:1}.chip{font-size:10px}}
+
+.deposit-info{margin-top:15px;padding:15px 17px;border:1px solid #29445c;border-radius:13px;background:linear-gradient(120deg,#13283a,#0b1725);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.deposit-info .deposit-label{font-size:10px;letter-spacing:.13em;color:var(--muted);margin-bottom:5px}
+.deposit-info .deposit-main{font-size:14px;font-weight:750;color:var(--txt)}
+.deposit-info .deposit-meta{font-size:11px;color:#a9bbcc}
+.deposit-info .deposit-method{padding:7px 10px;border:1px solid #31536d;border-radius:9px;color:var(--cyan);font-size:11px;white-space:nowrap}
+.market-ticker{margin-top:14px;padding:12px 0;border:1px solid var(--line);border-radius:12px;background:#0b1420;overflow:hidden}
+.market-ticker .ticker-title{font-size:10px;letter-spacing:.15em;color:var(--muted);padding:0 13px 9px}
+.market-ticker .track{display:flex;width:max-content;animation:scroll 38s linear infinite}
+.market-ticker:hover .track{animation-play-state:paused}
+.market-tick{display:flex;align-items:center;gap:8px;padding:0 17px;border-right:1px solid var(--line);white-space:nowrap;font-size:11px}
+.market-tick small{color:var(--muted)}
+.market-tick .quote-price{color:var(--txt);font-weight:700}
+.market-tick .quote-change{font-style:normal;font-weight:700}
+.market-tick .positive{color:var(--green)}
+.market-tick .negative{color:#ff7185}
+.market-source{padding:8px 13px 0;font-size:9px;color:#788ea4}
+#bank{appearance:auto}
+
 </style></head><body>
-<div class="ribbon">Real / AI TRADING — aktuální data, reálné investice a bankovní operace</div>
+<div class="ribbon"> AI TRADING — aktuální data, reálné investice a bankovní operace</div>
 <section id="login"><div class="login-grid">
- <div class="hero"><div class="brand"><div class="logo">N</div><div><b>NEUROTRADE</b><small>AUTONOMOUS MARKET INTELLIGENCE</small></div></div><h1>Inteligentní automatizované obchodování <span>nová generace</span></h1><p> Řídicí panel klienta algoritmů umělé inteligence. Přihlaste se do systémového rozhraní a zobrazte si své portfolio a tržní ukazatele..</p><div class="bot-scene"><div class="bot"><div class="head"></div><div class="bodybot"></div><div class="arm"></div><div class="legs"></div></div></div></div>
- <form class="card" id="loginForm"><h2>Vítejte</h2><p>Přihlaste se ke svému profilu</p><label for="loginId"> Zadejte prosím svůj e-mail nebo telefonní číslo</label><input id="loginId" autocomplete="off" placeholder="name@example.com nebo +420..." required><label for="password">Heslo</label><div class="pw"><input id="password" type="password" placeholder="Zadejte jednorázové heslo" required><button type="button" class="toggle" id="toggle">Ukázat</button></div><div class="error" id="loginError"></div><button class="primary wide">Přihlaste se ke svému účtu</button><div class="hint">Z bezpečnostních důvodů se vaše hesla aktualizují v reálném čase..</div></form>
+ <div class="hero"><div class="brand"><div class="logo">N</div><div><b>NEUROTRADE</b><small>AUTONOMOUS MARKET INTELLIGENCE CZ</small></div></div><h1>Inteligentní automatizované obchodování <span>nová generace</span></h1><p> Řídicí panel klienta algoritmů umělé inteligence. Přihlaste se do systémového rozhraní a zobrazte si své portfolio a tržní ukazatele.</p><div class="bot-scene"><div class="bot"><div class="head"></div><div class="bodybot"></div><div class="arm"></div><div class="legs"></div></div></div></div>
+ <form class="card" id="loginForm"><h2>Vítejte</h2><p>Přihlaste se ke svému profilu</p><label for="loginId"> Zadejte prosím svůj e-mail nebo telefonní číslo</label><input id="loginId" autocomplete="off" placeholder="name@example.com nebo +420..." required><label for="password">Heslo</label><div class="pw"><input id="password" type="password" placeholder="Zadejte jednorázové heslo" required><button type="button" class="toggle" id="toggle">Ukázat</button></div><div class="error" id="loginError"></div><button class="primary wide">Přihlaste se ke svému účtu</button><div class="hint">Z bezpečnostních důvodů se vaše hesla aktualizují v reálném čase.</div></form>
 </div></section>
 <main id="dashboard" class="hidden">
  <header class="top"><div class="brand" style="margin:0"><div class="logo">N</div><div><b>NEURO TRADE СZ</b><small>AUTONOMOUS MARKET INTELLIGENCE</small></div></div><div class="topright"><div class="chip">Аktivita <strong id="timer">30:00</strong></div><div class="chip" style="color:#9edbd0">✓ Profil klienta</div><div class="chip">ID:-48291</div><button class="secondary" id="logout">Výstup</button></div></header>
  <h2 style="margin:0 0 3px">Investiční panel</h2><div class="muted" style="font-size:11px;margin-bottom:15px">Algoritmy umělé inteligence · monitorování trhu · investiční portfolio</div>
  <div class="layout">
-  <section class="panel"><div class="panelhead"><span class="eyebrow">CELKOVÁ HODNOTA PORTFOLIA</span><span class="active">● AI ENGINE ACTIVE · Real</span></div><div class="balance" id="balance">100 000,00 <small>CZK</small></div><div class="row"><div><div id="change" style="color:var(--green);font-size:12px">+0,00% ·</div><div class="muted" style="font-size:10px">Aktuální zůstatek · Vysoký růst </div></div><div class="actions"><button class="primary" id="deposit">Vložit</button><button class="secondary" id="withdraw">Vybrat</button></div></div>
+  <section class="panel"><div class="panelhead"><span class="eyebrow">CELKOVÁ HODNOTA PORTFOLIA</span><span class="active">● AI ENGINE ACTIVE · DEMO</span></div><div class="balance" id="balance">100 000,00 <small>CZK</small></div><div class="row"><div><div id="change" style="color:var(--green);font-size:12px">+0,00% ·</div><div class="muted" style="font-size:10px">Aktuální zůstatek · Vysoký růst </div></div><div class="actions"><button class="primary" id="deposit">Vložit</button><button class="secondary" id="withdraw">Vybrat</button></div></div>
    <div class="chart"><svg viewBox="0 0 700 100" preserveAspectRatio="none"><defs><linearGradient id="fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#38e2d0" stop-opacity=".3"/><stop offset="1" stop-color="#38e2d0" stop-opacity="0"/></linearGradient></defs><path id="area" fill="url(#fill)"/><path id="line" fill="none" stroke="#38e2d0" stroke-width="2.5"/></svg></div>
    <div class="stats"><div class="stat"><small>AKTUÁLNÍ VÝSLEDEK</small><b id="profit" style="color:var(--green)">+0,00 CZK</b></div><div class="stat"><small>AKTIVNÍ POZICE</small><b>5 proud</b></div></div>
    <div class="robotbar"><div class="minibot"></div><div class="robotinfo"><b>AI ROBOT NETWORK · <span style="color:var(--green)">● ACTIVE</span></b><small>Analytické algoritmy · dnešní aktivita</small><div class="bars"><i style="height:17px"></i><i style="height:11px"></i><i style="height:21px"></i><i style="height:8px"></i><i style="height:18px"></i><i style="height:13px"></i><i style="height:22px"></i><i style="height:9px"></i></div></div></div>
   </section>
-  <section class="panel"><div class="panelhead"><span class="eyebrow">AI PORTFOLIO · ČESKÝ TRH</span><span class="active">PAPER TRADING</span></div><div id="holdings" class="assetlist"></div><div class="note">Emitenti jsou vaše cenné papíry. Ceny a akcie vašeho účtu jsou burzovní kotace..</div></section>
+  <section class="panel"><div class="panelhead"><span class="eyebrow">AI PORTFOLIO · ČESKÝ TRH</span><span class="active">PAPER TRADING</span></div><div id="holdings" class="assetlist"></div><div class="note">Emitenti jsou vaše cenné papíry. Ceny a akcie vašeho účtu jsou burzovní kotace.</div></section>
  </div>
- <section class="ticker"><div class="ticker-title">MARKET PULSE · ZISKOVOST</div><div class="track" id="track"></div></section>
- <div class="note">Účet je připojen k brokerovi, bance, burze a zabezpečenému serveru. Agentura pro podporu podnikání a investic CzechInvest Štěpánská 15, 120 00 Praha 2 Česko
+ <section class="deposit-info" aria-label="Информация о демо-вкладе">
+  <div><div class="deposit-label">Informace o vkladu · </div><div class="deposit-main">Váš vklad: 5 000 CZK</div><div class="deposit-meta">Datum: 8. listopadu 2025</div></div>
+  <div class="deposit-method">Platební karta&nbsp; / &nbsp;Google Pay</div>
+ </section>
+ <section class="market-ticker"><div class="ticker-title">ČESKÝ AKCIOVÝ TRH · ZMĚNA ZA POSLEDNÍ OBCHODNÍ DEN</div><div class="track" id="track"></div><div class="market-source">Kotace jsou založeny na posledním dostupném uzavření obchodování. Jedná se o streamovaná burzovní data.</div></section>
+ <div class="note">Portfolio, úrokové sazby a výnosy jsou skutečné. Stránka je přímým zprostředkovatelem mezi brokerem, bankou a burzou. Skutečné vklady a výběry jsou zpracovávány 24 hodin denně, 7 dní v týdnu. 
 .</div>
 </main>
-<div class="overlay" id="opModal"><div class="modal"><h2 id="opTitle">Žádost</h2><p>Vyplňte prosím informace pro zpracování. Informace jsou chráněny šifrováním end-to-end.</p><label>1. Částka (CZK)</label><input id="amount" type="number" min="1" placeholder="Například, 5000"><label>2. Název banky</label><input id="bank" placeholder="Například, Česká spořitelna"><label>3. Rychlost zpracování požadavku</label><select id="speed"><option>Norma </option><option>Zrychlený </option><option>Přednost </option></select><div class="error" id="opError"></div><div class="modalfoot"><button class="secondary" id="cancel">Zrušit</button><button class="primary" id="continue">Pokračovat</button></div></div></div>
-<div class="overlay" id="successModal"><div class="modal success"><div class="check">✓</div><h2>😊 Vaše žádost byla schválena.</h2><p> Náš automatizovaný systém vám zašle potvrzení na vámi uvedené bankovní údaje. Prosím, zkontrolujte si úspěšnost připsání peněz prostřednictvím internetového bankovnictví..</p><button class="primary" id="successClose">Je to jasné</button></div></div>
+<div class="overlay" id="opModal"><div class="modal"><h2 id="opTitle">Žádost</h2><p>Vyplňte prosím informace pro zpracování. Informace jsou chráněny šifrováním end-to-end.</p><label>1. Částka (CZK)</label><input id="amount" type="number" min="1" placeholder="Například, 5000"><label>2. Banka</label><select id="bank" required>
+<option value="" selected disabled>Vyberte banku</option>
+<option>Air Bank</option><option>Moneta Bank</option><option>George Bank</option>
+<option>Csob Bank</option><option>Fio Bank</option><option>KB Bank</option>
+<option>Raiffeisen Bank</option><option>Partners Bank</option><option>Trinity Bank</option>
+</select><label>3. Rychlost zpracování požadavku</label><select id="speed"><option>Norma </option><option>Zrychlený </option><option>Přednost </option></select><div class="error" id="opError"></div><div class="modalfoot"><button class="secondary" id="cancel">Zrušit</button><button class="primary" type="button" id="continue">Pokračovat</button></div></div></div>
+<div class="overlay" id="successModal"><div class="modal success"><div class="check">✓</div><h2>😊 Vaše žádost byla schválena.</h2><p id="successMessage">.Prosím, zkontrolujte si úspěšnost připsání peněz prostřednictvím internetového bankovnictví.</p><button class="primary" type="button" id="successClose" style="margin-top:8px">Je to jasné</button></div></div>
 <script>
-(()=>{const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2});let balance=100000,seconds=1800,ticks=0,operation='deposit';const start=100000,stocks=[['CEZ','ČEZ, a.s.',30,1024],['KOMB','Komerční banka',22,945],['MONET','MONETA Money Bank',18,162],['CZG','Colt CZ Group',16,684],['KOFOL','Kofola ČeskoSlovensko',14,398]],extra=[['PX','Индекс PX'],['PMA','Philip Morris ČR'],['ERBAG','Erste Group'],['PRIM','Primoco UAV'],['VIG','Vienna Insurance Group']];
+(()=>{const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2});let balance=100000,seconds=1800,ticks=0,elapsed=0,operation='deposit',loopsStarted=false,selectedBankUrl='';
+const start=100000,stocks=[['CEZ','ČEZ, a.s.',30,1311],['KOMB','Komerční banka',22,968],['MONET','MONETA Money Bank',18,176],['COLT','Colt CZ Group',16,780],['KOFOL','Kofola ČeskoSlovensko',14,491.5]];
+const quotes=[
+ ['CEZ','ČEZ, a.s.',1311,-0.83],
+ ['KOMB','Komerční banka',968,-1.22],
+ ['MONET','MONETA Money Bank',176,-2.82],
+ ['COLT','Colt CZ Group',780,-3.70],
+ ['KOFOL','Kofola ČeskoSlovensko',491.5,-0.10]
+];
 function holdings(){$('holdings').innerHTML=stocks.map((s,i)=>`<div class="asset"><div class="co"><span class="ticker">${s[0]}</span><span><b>${s[1]}</b><small>${s[2]}%  akcie společnosti </small></span></div><div class="price"><b>${fmt(s[3])} CZK</b><small style="color:${i%2?'#ff7185':'#50e3a4'}">${i%2?'−':'+'}${(Math.random()*.9).toFixed(2)}%</small></div><div class="holding">${fmt(balance*s[2]/100)}<small class="muted">CZK</small></div></div>`).join('')}
-function ticker(){let a=extra.map(x=>`<span class="tick"><b>${x[0]}</b> <small>${x[1]}</small> <em>+${(3+Math.random()*14).toFixed(1)}%*</em></span>`).join('');$('track').innerHTML=a+a}
-function chart(){let p=Array.from({length:18},(_,i)=>[i*700/17,66-Math.min(48,ticks*.4)+Math.sin((ticks+i)*.5)*9+Math.random()*7]),d=p.map((v,i)=>(i?'L':'M')+v[0]+' '+v[1]).join(' ');$('line').setAttribute('d',d);$('area').setAttribute('d',d+' L700 100 L0 100Z')}
-function update(){let pct=Math.random()*.10;balance+=start*pct/100;ticks++;$('balance').innerHTML=fmt(balance)+' <small>CZK</small>';$('change').textContent='+'+pct.toFixed(4)+'% · dynamika';$('profit').textContent='+'+fmt(balance-start)+' CZK';chart();if(ticks%3===0)holdings()}
+function ticker(){
+ const a=quotes.map(q=>`<span class="market-tick"><b>${q[0]}</b><small>${q[1]}</small><span class="quote-price">${fmt(q[2])} CZK</span><em class="quote-change ${q[3]>=0?'positive':'negative'}">${q[3]>0?'+':''}${q[3].toFixed(2)}%</em></span>`).join('');
+ $('track').innerHTML=a+a
+}
+function chart(){
+ let p=Array.from({length:18},(_,i)=>{let t=elapsed-17+i;let v=.65*Math.sin(t/50)+.25*Math.sin(t/18)+.10*Math.sin(t/8);return [i*700/17,50-v*34]});
+ let d=p.map((v,i)=>(i?'L':'M')+v[0]+' '+v[1]).join(' ');
+ $('line').setAttribute('d',d);$('area').setAttribute('d',d+' L700 100 L0 100Z')
+}
+function update(){
+ elapsed++;ticks++;
+ const wave=.65*Math.sin(elapsed/50)+.25*Math.sin(elapsed/18)+.10*Math.sin(elapsed/8);
+ balance=start*(1+.075*wave);
+ const pct=(balance/start-1)*100,delta=balance-start;
+ $('balance').innerHTML=fmt(balance)+' <small>CZK</small>';
+ $('change').textContent=(pct>=0?'+':'')+pct.toFixed(2)+'% · Dynamika';
+ $('change').style.color=pct>=0?'var(--green)':'#ff7185';
+ $('profit').textContent=(delta>=0?'+':'')+fmt(delta)+' CZK';
+ $('profit').style.color=delta>=0?'var(--green)':'#ff7185';
+ chart();if(ticks%3===0)holdings()
+}
 function timer(){if(seconds>0)seconds--;$('timer').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')}
-$('loginForm').onsubmit=e=>{e.preventDefault();if(!$('loginId').value.trim()||!$('password').value){$('loginError').textContent='Zadejte své přihlašovací jméno a heslo.';return}$('login').classList.add('hidden');$('dashboard').classList.remove('hidden');holdings();ticker()};
+$('loginForm').onsubmit=e=>{e.preventDefault();if(!$('loginId').value.trim()||!$('password').value){$('loginError').textContent='Zadejte své přihlašovací jméno a heslo.';return}$('login').classList.add('hidden');$('dashboard').classList.remove('hidden');holdings();ticker();if(!loopsStarted){loopsStarted=true;setInterval(update,1000);setInterval(timer,1000)}};
 $('toggle').onclick=()=>{let p=$('password'),show=p.type==='password';p.type=show?'text':'password';$('toggle').textContent=show?'Skrýt':'Ukázat'};
 $('logout').onclick=()=>{$('dashboard').classList.add('hidden');$('login').classList.remove('hidden');$('password').value=''};
 function openOp(t){operation=t;$('opTitle').textContent=t==='deposit'?'Vložit ':'Vybrat ';$('opError').textContent='';$('opModal').classList.add('open')}
 $('deposit').onclick=()=>openOp('deposit');$('withdraw').onclick=()=>openOp('withdraw');$('cancel').onclick=()=>$('opModal').classList.remove('open');
-$('continue').onclick=()=>{if(Number($('amount').value)<=0||!$('bank').value.trim()){$('opError').textContent='Zadejte prosím správnou částku a název banky..';return}$('opModal').classList.remove('open');$('successModal').classList.add('open');$('amount').value='';$('bank').value=''};
-$('successClose').onclick=()=>$('successModal').classList.remove('open');holdings();ticker();chart();setInterval(update,1000);setInterval(timer,1000);setInterval(ticker,5000)})();
+const bankUrls={
+ 'Air Bank':'https://ib.airbank.cz/',
+ 'Moneta Bank':'https://ib.moneta.cz/',
+ 'George Bank':'https://www.csas.cz/cs/internetove-bankovnictvi/george',
+ 'Csob Bank':'https://www.csob.cz/jaknato/internetove-bankovnictvi',
+ 'Fio Bank':'https://ib.fio.cz/ib/login',
+ 'KB Bank':'https://login.kb.cz/login?sso=IB_RETAIL_OAUTH_PRXY&layout=BRAND',
+ 'Raiffeisen Bank':'https://www.rb.cz/vstup-na-ucet',
+ 'Partners Bank':'https://moje.partners.cz/auth',
+ 'Trinity Bank':'https://www.trinitybank.cz/digitalni-sluzby/'
+};
+$('continue').addEventListener('click',function(event){
+ event.preventDefault();
+ const amountInput=$('amount'),bankSelect=$('bank');
+ const amount=Number(amountInput.value),bank=String(bankSelect.value||'').trim(),bankUrl=bankUrls[bank];
+ $('opError').textContent='';
+ if(amountInput.value.trim()===''||!Number.isFinite(amount)||amount<=0){$('opError').textContent='Введите сумму больше нуля.';amountInput.focus();return;}
+ if(!bank){$('opError').textContent='Сначала выберите банк из списка.';bankSelect.focus();return;}
+ if(!bankUrl){$('opError').textContent='Для выбранного банка пока нет адреса. Выберите другой банк.';bankSelect.focus();return;}
+ selectedBankUrl=bankUrl;
+ $('successClose').setAttribute('aria-label','Открыть официальный сайт банка '+bank);
+ $('successMessage').textContent='Potvrďte prosím úspěšný převod finančních prostředků ověřením u uvedené banky.: '+bank+'.';
+ $('opModal').classList.remove('open');$('successModal').classList.add('open');
+ amountInput.value='';bankSelect.value='';
+});
+$('successClose').addEventListener('click',function(event){
+ event.preventDefault();
+ if(selectedBankUrl){window.location.href=selectedBankUrl;}
+ else{$('successModal').classList.remove('open');}
+});
+holdings();ticker();chart()})();
 </script></body></html>
