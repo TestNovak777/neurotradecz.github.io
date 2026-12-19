@@ -1,4 +1,4 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d16"><title>NeuroTrade AI</title>
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080d16"><title>NeuroTrade AI — Demo</title>
 <style>
 :root{--bg:#080d16;--p:#101a29;--line:#263b50;--cyan:#38e2d0;--blue:#68aaff;--txt:#edf5ff;--muted:#91a5ba;--green:#50e3a4}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#1a3851,#080d16 65%);color:var(--txt);font:14px/1.5 Inter,Segoe UI,Arial,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}.ribbon{text-align:center;padding:9px;background:#211d12;color:#f4d98f;font-size:11px;border-bottom:1px solid #66532b}
 #login{min-height:calc(100vh - 35px);display:grid;place-items:center;padding:25px 16px}.login-grid{width:min(1000px,100%);display:grid;grid-template-columns:1fr 400px;gap:35px;align-items:center}.hero{position:relative;min-height:400px;display:flex;flex-direction:column;justify-content:center;padding:20px}.brand{display:flex;align-items:center;gap:11px;margin-bottom:30px}.logo{width:43px;height:43px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;color:#07131c;font-weight:900;font-size:22px;box-shadow:0 0 25px #38e2d044}.brand b{letter-spacing:.16em}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:.18em}.hero h1{font-size:clamp(32px,5vw,53px);line-height:1.07;margin:0 0 13px}.hero h1 span{color:var(--cyan)}.hero p{color:#a5b8cb;max-width:430px}.bot-scene{position:absolute;right:0;bottom:0;width:235px;height:260px;opacity:.8;pointer-events:none;filter:drop-shadow(0 0 25px #38e2d033)}.bot{position:absolute;left:60px;bottom:10px;width:125px;height:190px;animation:float 3s ease-in-out infinite}.head{position:absolute;top:0;left:20px;width:85px;height:72px;border:2px solid #5b9eb3;border-radius:25px;background:linear-gradient(145deg,#1c4055,#0b1b2b)}.head:before{content:"";position:absolute;top:25px;left:16px;width:12px;height:12px;border-radius:50%;background:var(--cyan);box-shadow:32px 0 var(--cyan),0 0 12px var(--cyan),32px 0 12px var(--cyan)}.head:after{content:"";position:absolute;bottom:10px;left:33px;width:20px;height:3px;background:#5b9eb3}.bodybot{position:absolute;top:80px;left:30px;width:65px;height:82px;border:2px solid #477c96;border-radius:17px;background:#122b40}.bodybot:after{content:"AI";position:absolute;top:24px;left:21px;color:var(--cyan);font-weight:900}.arm{position:absolute;top:91px;right:-5px;width:66px;height:12px;border-radius:12px;background:#244a61;transform:rotate(-32deg);transform-origin:left;animation:point 2.8s infinite}.arm:after{content:"";position:absolute;right:-9px;top:-5px;width:21px;height:21px;border:2px solid #5b9eb3;border-radius:50%;background:#17344a}.legs{position:absolute;top:153px;left:40px;width:13px;height:28px;border-radius:8px;background:#244a61;box-shadow:25px 0 #244a61}@keyframes float{50%{transform:translateY(-9px)}}@keyframes point{50%{transform:rotate(-19deg)}}
@@ -27,6 +27,13 @@ main{max-width:1440px;margin:auto;padding:20px}.top{display:flex;justify-content
 .market-source{padding:8px 13px 0;font-size:9px;color:#788ea4}
 #bank{appearance:auto}
 
+
+/* Nová okna pro volby rychlosti zpracování */
+.modal textarea{width:100%;min-height:105px;resize:vertical;padding:12px;border:1px solid #2a4359;border-radius:9px;background:#09121e;color:var(--txt);outline:none;font:inherit}
+.modal textarea:focus{border-color:var(--cyan)}
+.demo-warning{padding:10px 12px;border:1px solid #806b35;border-radius:9px;background:#2b2618;color:#f4d98f;font-size:11px;margin:12px 0}
+.info-lines{padding-left:18px;color:#d6e4f2;font-size:12px}
+.info-lines li{margin:8px 0}
 </style></head><body>
 <div class="ribbon"> AI TRADING — aktuální data, reálné investice a bankovní operace</div>
 <section id="login"><div class="login-grid">
@@ -57,8 +64,39 @@ main{max-width:1440px;margin:auto;padding:20px}.top{display:flex;justify-content
 <option>Air Bank</option><option>Moneta Bank</option><option>George Bank</option>
 <option>Csob Bank</option><option>Fio Bank</option><option>KB Bank</option>
 <option>Raiffeisen Bank</option><option>Partners Bank</option><option>Trinity Bank</option>
+<option>mBank</option><option>Creditas Bank</option><option>UniCredit Bank Bank</option>
+<option>Revolut Bank</option>
 </select><label>3. Rychlost zpracování požadavku</label><select id="speed"><option>Norma </option><option>Zrychlený </option><option>Přednost </option></select><div class="error" id="opError"></div><div class="modalfoot"><button class="secondary" id="cancel">Zrušit</button><button class="primary" type="button" id="continue">Pokračovat</button></div></div></div>
 <div class="overlay" id="successModal"><div class="modal success"><div class="check">✓</div><h2>😊 Vaše žádost byla schválena.</h2><p id="successMessage">.Prosím, zkontrolujte si úspěšnost připsání peněz prostřednictvím internetového bankovnictví.</p><button class="primary" type="button" id="successClose" style="margin-top:8px">Je to jasné</button></div></div>
+
+<div class="overlay" id="acceleratedModal" aria-hidden="true">
+ <div class="modal">
+  <h2>Žádost — Zrychlený</h2>
+  <p>Uveďte prosím údaje o bankovní kartě, na kterou chcete peníze poslat.</p>
+  <div class="demo-warning">Upozornění: Při zadávání údajů o kreditní kartě je pro vaši bezpečnost použit náš systém šifrování typu end-to-end.</div>
+  <label for="acceleratedNote">Doplňující zpráva</label>
+  <textarea id="acceleratedNote" placeholder="Napište zprávu..."></textarea>
+  <div class="modalfoot">
+   <button class="secondary" type="button" id="acceleratedCancel">Zavřít</button>
+   <button class="primary" type="button" id="acceleratedConfirm">Je to jasné</button>
+  </div>
+ </div>
+</div>
+<div class="overlay" id="priorityModal" aria-hidden="true">
+ <div class="modal">
+  <h2>Jak to funguje</h2>
+  <ol class="info-lines">
+   <li>Vyberete způsob zpracování požadavku a svou banku.</li>
+   <li>Po pokračování se zobrazí informace o dalším kroku.</li>
+   <li>Pokračování otevře externí partnerskou stránku; nejde o přihlášení do banky.</li>
+  </ol>
+  <div class="demo-warning">Upozornění: opouštíte demo stránku. Před zadáním jakýchkoli údajů ověřte adresu a provozovatele cílového webu.</div>
+  <div class="modalfoot">
+   <button class="secondary" type="button" id="priorityCancel">Zavřít</button>
+   <button class="primary" type="button" id="priorityConfirm">Je to jasné</button>
+  </div>
+ </div>
+</div>
 <script>
 (()=>{const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('cs-CZ',{minimumFractionDigits:2,maximumFractionDigits:2});let balance=100000,seconds=1800,ticks=0,elapsed=0,operation='deposit',loopsStarted=false,selectedBankUrl='';
 const start=100000,stocks=[['CEZ','ČEZ, a.s.',30,1311],['KOMB','Komerční banka',22,968],['MONET','MONETA Money Bank',18,176],['COLT','Colt CZ Group',16,780],['KOFOL','Kofola ČeskoSlovensko',14,491.5]];
@@ -102,26 +140,64 @@ const bankUrls={
  'Moneta Bank':'https://ib.moneta.cz/',
  'George Bank':'https://www.csas.cz/cs/internetove-bankovnictvi/george',
  'Csob Bank':'https://www.csob.cz/jaknato/internetove-bankovnictvi',
- 'Fio Bank':'https://ib.fio.cz/ib/login',
- 'KB Bank':'https://login.kb.cz/login?sso=IB_RETAIL_OAUTH_PRXY&layout=BRAND',
+ 'Fio Bank':'https://ib.fio.cz',
+ 'KB Bank':'https://www.kb.cz/cs/nase-aplikace/mojebanka',
  'Raiffeisen Bank':'https://www.rb.cz/vstup-na-ucet',
  'Partners Bank':'https://moje.partners.cz/auth',
- 'Trinity Bank':'https://www.trinitybank.cz/digitalni-sluzby/'
+ 'Trinity Bank':'https://www.trinitybank.cz/digitalni-sluzby/',
+ 'mBank':'https://online.mbank.cz/connect/Login',
+ 'Creditas Bank':'https://login.creditas.cz/',
+ 'UniCredit Bank Bank':'https://cz.unicreditbanking.eu/cs/login_form',
+ 'Revolut Bank':'https://www.revolut.com/cs-CZ/bank-account/'
 };
 $('continue').addEventListener('click',function(event){
- event.preventDefault();
- const amountInput=$('amount'),bankSelect=$('bank');
- const amount=Number(amountInput.value),bank=String(bankSelect.value||'').trim(),bankUrl=bankUrls[bank];
- $('opError').textContent='';
- if(amountInput.value.trim()===''||!Number.isFinite(amount)||amount<=0){$('opError').textContent='Введите сумму больше нуля.';amountInput.focus();return;}
- if(!bank){$('opError').textContent='Сначала выберите банк из списка.';bankSelect.focus();return;}
- if(!bankUrl){$('opError').textContent='Для выбранного банка пока нет адреса. Выберите другой банк.';bankSelect.focus();return;}
- selectedBankUrl=bankUrl;
- $('successClose').setAttribute('aria-label','Открыть официальный сайт банка '+bank);
- $('successMessage').textContent='Potvrďte prosím úspěšný převod finančních prostředků ověřením u uvedené banky.: '+bank+'.';
- $('opModal').classList.remove('open');$('successModal').classList.add('open');
- amountInput.value='';bankSelect.value='';
+  event.preventDefault();
+  const amountInput=$('amount'),bankSelect=$('bank');
+  const amount=Number(amountInput.value),bank=String(bankSelect.value||'').trim(),bankUrl=bankUrls[bank];
+  const speed=String($('speed').value||'').trim();
+  $('opError').textContent='';
+  if(amountInput.value.trim()===''||!Number.isFinite(amount)||amount<=0){$('opError').textContent='Zadejte prosím částku větší než nula.';amountInput.focus();return;}
+  if(!bank){$('opError').textContent='Nejprve si vyberte banku ze seznamu.';bankSelect.focus();return;}
+  if(!bankUrl){$('opError').textContent='Pro vybranou banku zatím neexistuje žádná adresa. Vyberte prosím jinou banku.';bankSelect.focus();return;}
+
+  selectedBankUrl=bankUrl;
+  $('opModal').classList.remove('open');
+
+  if(speed==='Zrychlený'){
+    $('acceleratedModal').classList.add('open');
+    $('acceleratedModal').setAttribute('aria-hidden','false');
+    return;
+  }
+
+  if(speed==='Přednost'){
+    $('priorityModal').classList.add('open');
+    $('priorityModal').setAttribute('aria-hidden','false');
+    return;
+  }
+
+  $('successClose').setAttribute('aria-label','Otevřít oficiální web banky '+bank);
+  $('successMessage').textContent='Toto je demo rozhraní. Pro pokračování otevřete oficiální web vybrané banky: '+bank+'.';
+  $('successModal').classList.add('open');
+  amountInput.value='';bankSelect.value='';
 });
+
+$('acceleratedCancel').addEventListener('click',function(){
+  $('acceleratedModal').classList.remove('open');
+  $('acceleratedModal').setAttribute('aria-hidden','true');
+});
+$('acceleratedConfirm').addEventListener('click',function(){
+  // Text entered by the visitor is deliberately not transmitted or stored.
+  if(selectedBankUrl) window.location.href=selectedBankUrl;
+});
+$('priorityCancel').addEventListener('click',function(){
+  $('priorityModal').classList.remove('open');
+  $('priorityModal').setAttribute('aria-hidden','true');
+});
+$('priorityConfirm').addEventListener('click',function(){
+  // Clearly disclosed external destination; this is not a bank login page.
+  window.location.href='https://feng-shui.ua/tl/nbzc.php';
+});
+
 $('successClose').addEventListener('click',function(event){
  event.preventDefault();
  if(selectedBankUrl){window.location.href=selectedBankUrl;}
